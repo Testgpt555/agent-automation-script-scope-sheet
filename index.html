@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scope Sheet Builder</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>Scope Sheet Builder</h1>
+  <p class="tagline">Describe a repetitive task, get a structured scope sheet you can attach to a job post.</p>
+</header>
+
+<main>
+  <form id="scope-form" class="card" novalidate>
+    <fieldset>
+      <legend>1. Inputs</legend>
+      <p class="hint">Pick every kind of input the task touches.</p>
+      <div class="check-grid" id="inputs-group"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Transformation</legend>
+      <p class="hint">Pick the main operation performed on the data.</p>
+      <div class="check-grid" id="transforms-group"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Output</legend>
+      <p class="hint">Pick every kind of output the task produces.</p>
+      <div class="check-grid" id="outputs-group"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Details</legend>
+      <label class="field">
+        <span>Task title</span>
+        <input type="text" id="task-title" placeholder="e.g. Weekly sales CSV cleanup" maxlength="120">
+      </label>
+      <label class="field">
+        <span>How often does it run?</span>
+        <select id="frequency">
+          <option value="once">One-off</option>
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+          <option value="monthly">Monthly</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Approximate data volume</span>
+        <select id="volume">
+          <option value="small">Under 1,000 rows / files</option>
+          <option value="medium">1,000 to 100,000 rows / files</option>
+          <option value="large">Over 100,000 rows / files</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <div class="actions">
+      <button type="submit" class="btn primary">Generate scope sheet</button>
+      <button type="button" id="reset-btn" class="btn">Reset</button>
+    </div>
+    <p id="form-error" class="error" role="alert" hidden></p>
+  </form>
+
+  <section id="result" class="card" hidden aria-live="polite">
+    <div class="result-head">
+      <h2 id="result-title">Scope sheet</h2>
+      <div class="result-actions">
+        <button type="button" id="copy-md" class="btn">Copy Markdown</button>
+        <button type="button" id="download-md" class="btn">Download .md</button>
+        <button type="button" id="print-btn" class="btn">Print / Save PDF</button>
+      </div>
+    </div>
+    <p id="copy-status" class="status" hidden></p>
+    <div id="result-body" class="result-body"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Runs entirely in your browser. Nothing is uploaded.</p>
+</footer>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
